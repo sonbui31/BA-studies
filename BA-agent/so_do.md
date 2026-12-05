@@ -572,6 +572,20 @@ Tự động: `bpmn_tool.py check` cho sơ đồ BPMN; `diagram_check.py` cho s�
 | 8 | Người làm quy trình (SME) đã xem và xác nhận? Sơ đồ As-Is chưa được SME xác nhận thì ghi `[CẦN XÁC NHẬN]` cạnh tên sơ đồ. |
 | 9 | Mọi màn hình phức tạp trong SRS đã có ảnh wireframe/mockup, liên kết nguồn và đủ 5 trạng thái trường? |
 
+### 14.1. Phân công giữa AI và người khi vẽ sơ đồ
+
+| Nhóm sơ đồ | Cách thực hiện phù hợp | Lý do |
+|---|---|---|
+| **Sequence Diagram (API / tích hợp)** | Dùng AI sinh Mermaid trực tiếp rồi chạy `diagram_check.py` | Các cột thành phần khóa cố định theo chiều dọc, thêm nhánh `alt` không làm vỡ bố cục |
+| **ERD dựng khung từ schema** | Dùng AI chuyển SQL/schema sang Mermaid `erDiagram` rồi rà khóa chính, khóa ngoại | Quan hệ bảng có cấu trúc cố định, sinh nhanh và dễ kiểm chứng |
+| **Flowchart ngắn (5–10 khối, không chia làn)** | Dùng AI phác thảo nhanh lúc trao đổi ý tưởng | Ít nút, chỉ phục vụ thống nhất hướng đi ban đầu |
+| **BPMN 2.0 / Swimlane chi tiết nhiều vai trò** | Người chủ động kiểm soát độ sâu thông tin bằng `bpmn_tool.py` (từ JSON) hoặc sửa trực tiếp trên bpmn.io / Camunda / draw.io | Tránh lệch mức chi tiết trong cùng bản vẽ, tránh vỡ khung `subgraph` khi có vòng lặp và sửa cục bộ không xô lệch phần khác |
+| **Sơ đồ kiến trúc tổng thể / thuyết trình khách hàng** | Người tự sắp xếp bố cục trên draw.io hoặc Figma/FigJam | Cần chủ đích về trọng tâm thị giác, vùng nhấn điểm nghẽn và khoảng trống trang |
+
+Khi tự vẽ BPMN / Swimlane, dùng AI ở hai bước thay vì ép sinh trực tiếp hình khó sửa:
+1. **Trước khi vẽ:** nhờ AI liệt kê danh sách bước xử lý và ngoại lệ (edge cases) dạng văn bản để rà và cân bằng độ chi tiết đồng đều trước khi đưa vào từng làn.
+2. **Sau khi vẽ:** gửi ảnh hoặc mô tả cấu trúc sơ đồ để AI đóng vai QA soi lỗi logic (hình thoi thiếu nhánh Sai, bước ở làn hệ thống thiếu đầu vào từ làn người dùng phía trên), rồi người trực tiếp sửa trên file nguồn.
+
 ---
 
 ## 15. Công cụ

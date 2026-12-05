@@ -79,6 +79,8 @@ Phần này chỉ ghi lại kiến thức đã được lấy từ vùng nào c�
 | BPMN/UML/DFD | `templates/bpmn-modeling-standard.md`, `BA-agent/so_do.md`, `core/process-decomposition-guide.md` |
 | Product/SaaS | Section 6.7 + `overlays/product/overlay-config.md`, `templates/product-analytics-spec.md` |
 | Data/BI/Reporting | `templates/reporting-specification.md`, `templates/data-governance-plan.md`, `templates/data-model.md` |
+| Phân tích dữ liệu & logic trước SRS (CRUD Matrix, I/O Flow) | Section 6.15 + `core/writing-guide.md` §10.1 + `templates/rbac-matrix.md` |
+| Quản trị thay đổi tổ chức (OCM, ADKAR, Kotter, User Adoption) | Section 6.14 + `templates/change-log.md` + `templates/post-implementation-review.md` |
 | AI/ML feature | Section 6.8 + `templates/ai-feature-spec.md` |
 | Khung BABOK v3 (Knowledge Area, BACCM, kỹ thuật, ôn CCBA/CBAP) | Section 6.10 + `knowledge-source/babok-v3-framework.md` + `knowledge-source/50-babok-v3-techniques.md` |
 | Internal training system | Section 6.1, 6.8 + `templates/ai-feature-spec.md`, `templates/operational-readiness-checklist.md` |
@@ -240,3 +242,37 @@ Khung nền của nghề BA, dùng khi cần chọn kỹ thuật, kiểm tra tà
 ### 6.13 Review tài liệu theo vai trò
 
 Dùng [`core/persona-simulation.md`](../core/persona-simulation.md) với **từng tài liệu** trước khi gửi cho người thật duyệt. Kiểm tra các vai trò bắt buộc theo Tier (Tier 1: R-BA và vai trò theo loại tài liệu; Tier 2: thêm 6 vai trò; Tier 3: đủ 21), ghi PASS/ISSUE/N/A và căn cứ cho mỗi vai trò; N/A cần lý do, vai trò liên quan được review sâu theo loại tài liệu và Tier. Chạy `scripts/persona_review_check.py` trên báo cáo riêng của từng tài liệu để xác nhận độ phủ. Mỗi phát hiện phải gắn vị trí/ID, tác động, loại bằng chứng và người cần xác nhận. Mô phỏng không tạo ý kiến thật hoặc sign-off của stakeholder.
+
+### 6.14 Quản trị thay đổi tổ chức (Organizational Change Management — OCM)
+
+Phân biệt hai tầng thay đổi: **Project Change Control** kiểm soát thay đổi phạm vi, lịch và ngân sách qua CR, Change Log, Impact Analysis và CCB (`templates/change-log.md`, `core/impact-analysis-guide.md`); **Organizational Change Management (OCM)** chuẩn bị con người, quy trình, cơ cấu và văn hóa để người dùng thực sự tiếp nhận hệ thống sau go-live (tránh tình trạng phần mềm không lỗi nhưng người dùng quay lại cách làm cũ).
+
+Chọn mô hình OCM theo bối cảnh:
+
+| Mô hình | Cấu trúc cốt lõi | Dùng khi |
+|---|---|---|
+| **ADKAR** | Awareness → Desire → Knowledge → Ability → Reinforcement | Cần thúc đẩy mức độ tiếp nhận ở từng cá nhân vận hành |
+| **Kotter 8 bước** | Tạo tính cấp thiết → Nhóm nòng cốt → Tầm nhìn → Truyền thông → Gỡ rào cản → Thắng nhanh → Mở rộng → Cố định | Chuyển đổi quy mô lớn nhiều phòng ban, cần lãnh đạo dẫn dắt |
+| **Lewin** | Unfreeze → Change → Refreeze | Cần khung đơn giản để phá thói quen cũ và ổn định quy trình mới |
+| **McKinsey 7-S** | Strategy, Structure, Systems, Shared Values, Style, Staff, Skill | Rà độ khớp giữa hệ thống mới với cơ cấu, kỹ năng và văn hóa tổ chức |
+| **Bridges Transition / Satir / Kübler-Ross** | Theo dõi vùng trung gian, giai đoạn kháng cự và cảm xúc khi mất thói quen cũ | Nhân viên lo ngại thay đổi thao tác hằng ngày, có nguy cơ né tránh hệ thống |
+| **PDCA (Deming) / Nudge Theory** | Lặp Plan–Do–Check–Act; gợi ý dựa trên bằng chứng và thắng nhanh | Cải tiến quy trình từng bước hoặc khuyến khích đổi hành vi tự nguyện |
+
+Quy trình triển khai OCM 6 bước: (1) Xác định loại và phạm vi thay đổi (dự án, chiến lược, cơ cấu, công nghệ, văn hóa) → (2) Dựng Change Vision so với hiện trạng → (3) Chọn mô hình phù hợp → (4) Lập Change Management Plan (vai trò, CCB, kế hoạch truyền thông, đào tạo) → (5) Lập nhóm liên phòng ban thực thi → (6) Triển khai và đo mức độ tiếp nhận bằng KPI sau go-live (`templates/post-implementation-review.md`).
+
+### 6.15 Rà lỗ hổng dữ liệu và logic trước SRS bằng CRUD Matrix và I/O Flow
+
+Trước khi viết chi tiết FR trong SRS, dùng kết hợp hai góc nhìn để tránh sót quyền truy cập và bỏ lửng quy tắc xử lý giữa đầu vào và đầu ra:
+
+- **CRUD Matrix (4 câu hỏi kiểm tra vòng đời và quyền dữ liệu):**
+  - **WHO:** Vai trò cụ thể (không ghi chung "người dùng"), tách phạm vi xem dữ liệu cá nhân với toàn hệ thống.
+  - **WHAT:** Từng thực thể dữ liệu bị tác động; đặt câu hỏi với mọi dữ liệu được lưu nhưng không chức năng nào truy xuất.
+  - **HOW:** Làm rõ điều kiện Create, phạm vi Read, trường được phép Update và lịch sử sửa, phân biệt xóa cứng với đổi trạng thái (soft-delete) khi có giao dịch liên quan.
+  - **WHY:** Kiểm chứng nhu cầu nghiệp vụ thật phía sau quyền xóa hoặc sửa trước khi đưa vào đặc tả.
+- **I/O Flow (4 câu hỏi kiểm tra dòng chảy xử lý):**
+  - **WHERE:** Nguồn Input (người dùng, API ngoài, kết quả bước trước) và đích Output (UI, email, API, bảng DB), kèm xử lý khi tích hợp thất bại.
+  - **WHEN:** Xác định đúng điểm kích hoạt trong 4 loại (thao tác người dùng, sự kiện hệ thống, dữ liệu từ bên ngoài, tác vụ định kỳ) cùng tần suất và độ trễ yêu cầu.
+  - **WHAT & HOW:** Mô tả công thức tính, thứ tự áp dụng Business Rules, giới hạn biên và ngoại lệ nằm giữa Input và Output.
+  - **WHO:** Phân tách định dạng Output theo người nhận (người dùng cuối cần thông báo dễ hiểu, bộ phận hỗ trợ cần mã giao dịch/mã lỗi, đội kỹ thuật cần log chi tiết).
+
+Trình tự áp dụng nhanh: khai thác bằng 5W1H → lập CRUD Matrix rà quyền và vòng đời → vẽ/ghi I/O Flow chốt logic xử lý → đối chiếu với User Story và Acceptance Criteria.

@@ -312,6 +312,40 @@
       "output": ["Open Questions with owner and due date", "Regulatory Compliance Matrix"],
       "quality_checks": ["No article numbers or penalties quoted from this list", "Legal conclusions come from legal counsel"],
       "sources": ["BA-document-rule/references/vn-regulatory-watchlist.md"]
+    },
+    {
+      "id": "KB-OCM-001",
+      "title": "Organizational Change Management and User Adoption",
+      "aliases": ["ocm", "change management", "adkar", "kotter", "lewin", "mckinsey 7-s", "bridges", "satir", "nudge", "quản trị thay đổi", "user adoption"],
+      "tags": ["change-management", "ocm", "adoption", "stakeholders"],
+      "summary": "Separate project change control (CR, Change Log, CCB) from Organizational Change Management (OCM) that drives human and operational adoption after go-live. Choose models by context: ADKAR for individual adoption, Kotter 8-step for cross-department transformation, Lewin for unfreeze-change-refreeze, McKinsey 7-S for organizational alignment, Bridges/Satir/Kubler-Ross for transition resistance, and PDCA/Nudge for iterative behavioral change.",
+      "use_when": ["Internal system rollout risks low adoption", "Users resist leaving legacy workflows", "A change plan needs training, communication, and post go-live tracking"],
+      "questions": ["What changes for daily end-users beyond software features?", "Which readiness gaps or resistance points exist by department?", "Which OCM model fits the scale of change?", "How will post go-live adoption and fallback to legacy tools be tracked?"],
+      "output": ["Change Vision", "Change Management Plan", "Training and Communication Plan", "Adoption Metrics"],
+      "quality_checks": ["Direct end-users are observed, not only managers", "Adoption KPIs are reviewed after go-live", "Project CR process and OCM plan are both addressed"],
+      "sources": ["BA-document-rule/references/ba-knowledge-base.md", "BA-document-rule/templates/change-log.md", "BA-document-rule/templates/post-implementation-review.md"]
+    },
+    {
+      "id": "KB-CRUD-IO-001",
+      "title": "CRUD Matrix and I/O Flow Data Logic Audit",
+      "aliases": ["crud matrix", "i/o flow", "io flow", "vòng đời dữ liệu", "phân tích dữ liệu", "input output", "data lifecycle"],
+      "tags": ["crud", "io-flow", "data", "logic", "srs"],
+      "summary": "Pair CRUD Matrix (WHO/WHAT/HOW/WHY) with I/O Flow (WHERE/WHEN/WHAT-HOW/WHO) before detailing SRS requirements to catch missing permissions, orphan stored data, hard-vs-soft delete errors, trigger ambiguities, missing middle business rules, and audience-specific error outputs.",
+      "use_when": ["User stories leave data lifecycle or permission gaps", "Multiple roles act on the same entity", "Developers must guess calculation rules or error outputs"],
+      "questions": ["Which exact role can Create, Read, Update, or Delete each entity?", "Is any stored data never read by any feature?", "Should Delete be soft-delete or status transition when linked records exist?", "What triggers the flow (user, event, external API, schedule) and what rules sit between input and output?", "How should the output differ for end-users, support staff, and technical logs?"],
+      "output": ["CRUD Matrix", "I/O Flow table", "Business Rules list"],
+      "quality_checks": ["No generic 'user' role in CRUD Matrix", "Calculation order and edge rules between input and output are explicit", "Failure outputs are tailored by audience"],
+      "sources": ["BA-document-rule/references/ba-knowledge-base.md", "BA-document-rule/core/writing-guide.md"]
+    },
+    {
+      "id": "KB-DIAGRAM-AI-001",
+      "title": "AI vs Human Boundaries in BA Diagramming",
+      "aliases": ["ai diagram", "vẽ diagram với ai", "swimlane ai", "mermaid vs bpmn", "phân loại sơ đồ"],
+      "tags": ["diagram", "ai", "bpmn", "mermaid", "modeling"],
+      "summary": "Delegate fixed-geometry technical diagrams (Sequence Diagram, draft ERD from schema, short 5-10 node brainstorming flowcharts) to AI. Keep multi-lane BPMN/Swimlane flows and client-facing architecture under controlled tooling (bpmn_tool.py, Camunda, draw.io) to prevent uneven detail depth and layout drift, using AI before drawing to list balanced steps/edge cases and after drawing to audit missing gateway branches.",
+      "use_when": ["Deciding whether to generate a diagram directly with AI or draw manually", "A complex Mermaid flowchart breaks layout across swimlanes", "Reviewing a finished BPMN diagram for logic gaps"],
+      "quality_checks": ["All nodes on one diagram stay at the same abstraction level", "Multi-lane processes use BPMN 2.0 rather than Mermaid subgraphs with loops", "Every gateway branch and cross-lane input is audited"],
+      "sources": ["so_do.md"]
     }
   ]
 }
