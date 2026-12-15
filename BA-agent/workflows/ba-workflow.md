@@ -1,8 +1,8 @@
 ---
-description: Business Analysis Workflow 3.11.0 - các bước lối L4, định tuyến theo ngành, rollback và ước lượng công
+description: Business Analysis Workflow 3.12.0 - các bước lối L4, định tuyến theo ngành, rollback và ước lượng công
 ---
 
-# BA Workflow Protocol 3.11.0
+# BA Workflow Protocol 3.12.0
 
 Các bước chi tiết của lối L4: định tuyến theo loại dự án và ngành (Government / Healthcare / Fintech), tài liệu phụ theo tín hiệu nghiệp vụ, rollback và ước lượng công.
 
@@ -47,6 +47,8 @@ Các bước chi tiết của lối L4: định tuyến theo loại dự án và
    - **Trọng tâm:** phân tích tinh tế, hỏi sâu có đồng cảm
 
 ### 📄 AS-IS DOCUMENTATION (Trước To-Be)
+
+Nếu As-Is là website hoặc ứng dụng đang chạy, mở `../BA-document-rule/core/product-reconstruction-guide.md` trước Step 2.5. Yêu cầu `rea-info.md` (link hoặc ứng dụng, căn cứ, tài khoản) và xác định căn cứ được phép khảo sát trước khi thu. Lập screen inventory và manifest bằng chứng theo vai trò/trạng thái; dùng REA để kiểm tra luồng và mã nguồn khi phù hợp. Chạy `../scripts/reconstruction_audit.py` trước khi dùng quan sát làm đầu vào BRD/SRS. REA không thay phỏng vấn stakeholder hoặc xác nhận business rule.
 
 2.5. **As-Is Process Documentation (MANDATORY)**
     - Document quy trình hiện tại TRƯỚC khi viết To-Be

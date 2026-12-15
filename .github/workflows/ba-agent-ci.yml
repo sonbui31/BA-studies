@@ -78,6 +78,9 @@ jobs:
           python BA-agent/scripts/wireframe_tool.py check BA-agent/BA-Documents-Outsource --strict
           python BA-agent/scripts/wireframe_tool.py check BA-agent/BA-Documents-Product --strict
 
+      - name: Agent skills (Codex source and Claude Code copy)
+        run: python BA-agent/scripts/sync_agent_skills.py --check
+
       - name: Pre-flight on sample bundles
         run: |
           python BA-agent/scripts/preflight_check.py BA-agent/BA-Documents-Outsource

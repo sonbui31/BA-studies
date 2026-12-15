@@ -1,6 +1,6 @@
-# NGUYÊN TẮC & MÔ HÌNH CỐT LÕI CỦA BA 3.11
+# NGUYÊN TẮC & MÔ HÌNH CỐT LÕI CỦA BA 3.12
 
-> **Phiên bản:** 3.11 | **Ngày:** 26/11/2026
+> **Phiên bản:** 3.12 | **Ngày:** 15/12/2026
 > **Đặc điểm:** Multi-LLM Orchestrated (Gemini 3, Claude 4.6, GPT-5 & o4), Data-Driven, Hybrid Agile
 
 ---

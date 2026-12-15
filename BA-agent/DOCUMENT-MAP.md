@@ -1,7 +1,7 @@
-# HƯỚNG DẪN BỘ TÀI LIỆU BA (Document Map v3.11)
+# HƯỚNG DẪN BỘ TÀI LIỆU BA (Document Map v3.12)
 
 > **Mục đích:** Giải thích chức năng và nội dung từng file trong hệ thống BA-agent
-> **Cập nhật:** 26/11/2026 — v3.11 (wireframe/mockup bằng Figma, StitchMCP hoặc HTML offline, `wireframe_tool.py`; quy trình nghiệp vụ vẽ bằng BPMN 2.0, `bpmn_tool.py`)
+> **Cập nhật:** 15/12/2026 — v3.12 (khảo sát/tái dựng bằng REA và bản trình bày sơ đồ bằng diagram-design)
 
 ---
 
@@ -64,6 +64,21 @@
 | `QUICK-START.md` | Hướng dẫn 5 phút: chọn overlay → copy template → viết tài liệu |
 | `Anti_ai_writing_rules.md` | Bộ quy tắc viết văn nghiêm ngặt chống "mùi AI": 27 Điều & Checklist 13 bước tự kiểm duyệt văn bản |
 | `so_do.md` | Chuẩn vẽ sơ đồ BA, file chủ của mọi quy tắc vẽ: quy trình nghiệp vụ bằng BPMN 2.0 (`.bpmn` + ảnh, `bpmn_tool.py`), wireframe/mockup bằng Figma MCP, StitchMCP hoặc HTML/PNG (mục 13), sơ đồ khác (Context, Use Case, Sequence, State, ERD, Decision, User Journey, Gantt) bằng Mermaid; khối khai báo chung, mười quy tắc, chọn sơ đồ theo level |
+
+### Tích hợp REA và diagram-design
+
+| File | Mô tả |
+|------|-------|
+| `core/product-reconstruction-guide.md` | Khảo sát website/ứng dụng bằng REA theo màn hình, vai trò và trạng thái; chuyển Evidence thành As-Is và phạm vi tái dựng có truy vết |
+| `templates/product-reconstruction-dossier.md` | Tài liệu phụ: Sổ nguồn, độ phủ, luồng, nhận định, phạm vi clone và gap log; kèm mẫu `reconstruction-manifest.json` |
+| `scripts/reconstruction_audit.py` | Kiểm tra liên kết và file nguồn Evidence, độ phủ đã khai báo và nhận định có nguồn |
+| `scripts/diagram_design_inventory.py` | Kiểm kê sơ đồ nguồn Mermaid/BPMN trước khi vẽ bản trình bày bằng diagram-design |
+| `scripts/integration_doctor.py` | Kiểm tra REA CLI, Node.js và diagram-design skill tại máy đang chạy |
+| `templates/rea-info-template.md` | File thông tin khảo sát do người yêu cầu điền: link hoặc ứng dụng, căn cứ được phép, tài khoản; lưu thành `rea-info.md` (đã ignore) |
+| `scripts/rea_info_check.py` | Đọc và kiểm tra `rea-info.md` không in mật khẩu; trích khối `authorization`; `--run` đặt biến tài khoản cho một lệnh REA |
+| `scripts/sync_agent_skills.py` | Chép hai skill từ `.agents/skills/` sang `.claude/skills/` cho Claude Code |
+| `integrations/REA-DIAGRAM-DESIGN.md` | Lệnh vận hành khảo sát REA, lưu Evidence, vẽ lại sơ đồ và bàn giao đặc tả clone |
+| `.agents/skills/ba-rea/` và `.agents/skills/ba-diagram/` | Hai skill của BA-agent, nguồn duy nhất: Codex (`$ba-rea`) đọc ở đây, Claude Code (`/ba-rea`) đọc bản sao ở `.claude/skills/` |
 
 ### 📁 Curated templates/ — NGUỒN TEMPLATE DUY NHẤT cho BRD, SRS, User Story, AC
 

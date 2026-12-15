@@ -586,6 +586,16 @@ Khi tự vẽ BPMN / Swimlane, dùng AI ở hai bước thay vì ép sinh trực
 1. **Trước khi vẽ:** nhờ AI liệt kê danh sách bước xử lý và ngoại lệ (edge cases) dạng văn bản để rà và cân bằng độ chi tiết đồng đều trước khi đưa vào từng làn.
 2. **Sau khi vẽ:** gửi ảnh hoặc mô tả cấu trúc sơ đồ để AI đóng vai QA soi lỗi logic (hình thoi thiếu nhánh Sai, bước ở làn hệ thống thiếu đầu vào từ làn người dùng phía trên), rồi người trực tiếp sửa trên file nguồn.
 
+### 14.2. Bản trình bày bằng diagram-design
+
+Dùng `tool/diagram-design/skills/diagram-design/SKILL.md` khi sơ đồ cần đưa lên slide, trang tổng quan hoặc tài liệu cần bố cục biên tập rõ hơn. Skill đọc các khối Mermaid được hỗ trợ trong Markdown và vẽ lại thành HTML/SVG/PNG; `journey` và `gantt` trong bộ mẫu này cần vẽ lại thủ công vì importer hiện không đọc hai cú pháp đó. Đây là bản vẽ lại, không phải phép chuyển đổi giữ nguyên mọi chi tiết. Mỗi bản vẽ ghi đường dẫn nguồn, đối tượng đọc, kích thước, và bảng fidelity: phần giữ nguyên, gộp, lược bớt. Nhánh, điều kiện, thứ tự thông điệp, trạng thái, trường dữ liệu và cardinality phải khớp nguồn hoặc được nêu rõ trong bảng.
+
+- BPMN 2.0: `.json` và `.bpmn` vẫn là nguồn chỉnh sửa; ảnh xuất bằng `bpmn_tool.py` là ảnh chuẩn của quy trình. Không thay ảnh BPMN bằng một flowchart biên tập rồi gọi đó là BPMN.
+- Mermaid: khối Mermaid vẫn là nguồn chỉnh sửa và chạy `diagram_check.py`; bản HTML/SVG/PNG từ diagram-design dùng để trình bày. Khi chèn PNG mới, đặt liên kết tới nguồn Mermaid và HTML/SVG ngay dưới ảnh.
+- Wireframe/mockup: tiếp tục theo mục 13; diagram-design không thay bản thiết kế màn hình có trạng thái trường và thao tác.
+
+Chạy `self_check.py` và `verify_geometry.py` của diagram-design trên HTML mới, xem ảnh xuất ở kích thước thực, rồi rà lại ý nghĩa bằng tay. Với sơ đồ đã có trong repo, lập danh mục bằng `python BA-agent/scripts/diagram_design_inventory.py BA-agent --json` trước khi chọn sơ đồ cần vẽ lại.
+
 ---
 
 ## 15. Công cụ
@@ -600,4 +610,5 @@ Khi tự vẽ BPMN / Swimlane, dùng AI ở hai bước thay vì ép sinh trực
 | StitchMCP | Sinh nhanh mockup high-fidelity từ mô tả màn hình; ảnh PNG tải về `wireframes/` (mục 13) |
 | HTML/CSS + `wireframe_tool.py render` | Xuất ảnh wireframe low-fidelity offline bằng Chrome/Edge đã cài, khi không dùng Figma/Stitch hoặc dự án cấm đưa dữ liệu ra ngoài |
 | draw.io | Sơ đồ kiến trúc; BPMN khi khách bắt buộc dùng draw.io (khi đó `.drawio` là bản chuẩn) |
+| diagram-design | Vẽ lại sơ đồ Mermaid hoặc trình bày kiến trúc cho tài liệu/slide; giữ nguồn BA và bảng fidelity theo mục 14.2 |
 | Miro, FigJam | Vẽ nháp cùng khách trong workshop; sau đó vẽ lại bằng Mermaid, BPMN 2.0 hoặc Figma |

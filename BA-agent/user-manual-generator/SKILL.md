@@ -24,6 +24,7 @@ If a required input is missing, proceed with the parts that can be verified and 
 ## Workflow
 
 1. Explore the app and build a module map from actual navigation, routes, screenshots, or source structure.
+   If `BA-agent/BA-document-rule/templates/product-reconstruction-dossier.md` and its manifest already exist, reuse verified screen inventory, screenshots, roles and source links. Add any manual-specific states that were not covered by the reconstruction survey.
 2. Capture representative screenshots: overview, filters, create/edit forms, long-form scroll states, dialogs, approvals, empty/error states, and role-specific views where relevant.
 3. Map roles and permissions from verified UI behavior, API/source rules, or user-provided permission matrices. Keep the source of truth in `handoff-notes.md`.
 4. Generate friendly Markdown docs in Vietnamese using natural user language.

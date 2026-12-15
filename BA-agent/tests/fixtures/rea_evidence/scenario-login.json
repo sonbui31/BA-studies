@@ -1,0 +1,18 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  "start_url": { "url": "http://127.0.0.1:8765/" },
+  "secrets": [
+    { "secret_id": "user", "environment_variable": "REA_FIXTURE_USER" },
+    { "secret_id": "pass", "environment_variable": "REA_FIXTURE_PASS" }
+  ],
+  "actions": [
+    { "step_id": "fill_user", "action": "fill", "locator": { "kind": "test_id", "value": "user" }, "value": { "source": "secret", "secret_id": "user" } },
+    { "step_id": "fill_pass", "action": "fill", "locator": { "kind": "test_id", "value": "pass" }, "value": { "source": "secret", "secret_id": "pass" } },
+    { "step_id": "submit", "action": "click", "locator": { "kind": "role", "role": "button", "name": "Đăng nhập" } },
+    { "step_id": "ready", "action": "wait_for", "locator": { "kind": "css", "selector": "#result[data-state='ready']" }, "state": "visible", "timeout_ms": 10000 }
+  ],
+  "capture": { "at_end": ["dom", "accessibility", "url"] }
+}

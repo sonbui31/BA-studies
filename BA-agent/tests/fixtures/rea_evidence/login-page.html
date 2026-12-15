@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Quản lý tài sản (bản thử)</title></head>
+<body>
+<h1>Đăng nhập</h1>
+<form id="login" onsubmit="return false">
+  <label for="user">Tên đăng nhập</label>
+  <input id="user" data-testid="user" autocomplete="off">
+  <label for="pass">Mật khẩu</label>
+  <input id="pass" data-testid="pass" type="password" autocomplete="off">
+  <button type="submit" id="go">Đăng nhập</button>
+</form>
+<p id="error" role="alert" hidden>Sai tên đăng nhập hoặc mật khẩu</p>
+<section id="result" data-state="idle" hidden>
+  <h2>Danh sách tài sản của khoa</h2>
+  <table><tr><th>Mã TS</th><th>Tên</th></tr><tr><td>TS-000124</td><td>Máy siêu âm Doppler</td></tr></table>
+</section>
+<script>
+document.getElementById("go").addEventListener("click", function () {
+  var ok = document.getElementById("user").value === "qa.lan" && document.getElementById("pass").value === "Pa55-demo-ONLY";
+  document.getElementById("error").hidden = ok;
+  var result = document.getElementById("result");
+  result.hidden = !ok;
+  result.dataset.state = ok ? "ready" : "idle";
+});
+</script>
+</body></html>

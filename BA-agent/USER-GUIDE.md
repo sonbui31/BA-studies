@@ -1,16 +1,37 @@
-# HƯỚNG DẪN SỬ DỤNG BỘ KIT BA 3.11 (ADVANCED ANALYSIS & WRITING QUALITY ENGINE)
+# HƯỚNG DẪN SỬ DỤNG BỘ KIT BA 3.12 (ADVANCED ANALYSIS & WRITING QUALITY ENGINE)
 
-> **Chào mừng bạn đến với BA-Agent 3.11!**
-> Bộ kit "Layered OS" v3.11 — **"Think Deeper, Write Better"**: Advanced Analysis + Requirement Quality Engine.
+> **Chào mừng bạn đến với BA-Agent 3.12!**
+> Bộ kit "Layered OS" v3.12 — **"Think Deeper, Write Better"**: Advanced Analysis + Requirement Quality Engine.
 > Multi-LLM là protocol phân vai reviewer/drafter khuyến nghị; repo này cung cấp tài liệu và runtime scripts, không tự gọi các model thay người dùng.
 
 ---
 
 ## 🚀 Khởi động nhanh
 
-**Lệnh chính:** `/ba-workflow [tên_dự_án] [mô_tả_ngắn]`
+**Khởi động BA tổng quát trong chat:** `Dùng BA-agent cho dự án [tên]: [mô tả ngắn]`.
 
-**Quy trình 3.11 (gates + generation + validation):**
+### Lệnh ngắn cho REA và diagram-design (Codex và Claude Code)
+
+Hai skill `ba-rea` và `ba-diagram` có nguồn duy nhất trong `BA-agent/.agents/skills/`. **Codex:** chọn `BA-agent/` làm thư mục làm việc (từ gốc repo chạy `codex -C BA-agent`), mở phiên mới và gọi bằng dấu `$`. **Claude Code:** mở phiên ở gốc repo, skill nằm ở `.claude/skills/` (bản sao do `python BA-agent/scripts/sync_agent_skills.py` tạo; sửa skill thì sửa nguồn rồi chạy lại lệnh này) và gọi bằng dấu `/`:
+
+| Cú pháp | Dùng khi | Đầu ra |
+|---|---|---|
+| `$ba-rea <rea-info.md> [phạm vi]` / `/ba-rea <rea-info.md> [phạm vi]` | Khảo sát website, Electron/ASAR hoặc ứng dụng khác; `rea-info.md` ghi link hoặc đường dẫn ứng dụng, căn cứ được phép và tài khoản | Evidence, screen inventory, hồ sơ và phần chưa kiểm chứng |
+| `$ba-diagram <file.md/.mmd/.bpmn> [mục đích]` / `/ba-diagram ...` | Vẽ bản trình bày từ sơ đồ có sẵn | HTML/SVG/PNG và bảng fidelity |
+
+Khảo sát bằng REA cần một file `rea-info.md` do bạn điền từ mẫu `BA-document-rule/templates/rea-info-template.md`: link web hoặc đường dẫn ứng dụng, căn cứ được phép khảo sát, tài khoản nếu phải đăng nhập. File này có thể chứa mật khẩu nên đã nằm trong `.gitignore`; agent không mở nó trực tiếp mà đọc qua `python BA-agent/scripts/rea_info_check.py <rea-info.md>` (không in mật khẩu). Chưa có file thì skill đưa mẫu cho bạn điền, không nhận mật khẩu qua chat.
+
+Ví dụ:
+
+```text
+$ba-rea BA-Documents-X/survey/rea-info.md trang đăng nhập và tìm kiếm, vai trò khách
+/ba-rea BA-Documents-X/survey/rea-info.md luồng tạo yêu cầu điều chuyển
+$ba-diagram BA-Documents-Product/04-User-Flow.md bản cho slide 16:9
+```
+
+Đây là cú pháp gọi skill **trong chat**, không phải lệnh chạy trong PowerShell. Nếu chưa thấy skill, trong Codex kiểm tra thư mục làm việc là `BA-agent/`, trong Claude Code kiểm tra `.claude/skills/` có hai thư mục skill (chạy `sync_agent_skills.py --check`), rồi mở phiên mới. Trước khi khảo sát thật, chạy `python BA-agent/scripts/integration_doctor.py` (chạy từ thư mục nào cũng được); REA cần Node.js đúng phiên bản và lệnh `rea` hoặc `npx`. Lần vẽ đầu tiên, diagram-design sẽ hỏi chọn style guide/profile. Quy trình chi tiết: `integrations/REA-DIAGRAM-DESIGN.md`.
+
+**Quy trình 3.12 (gates + generation + validation):**
 
 ```
 🚪 GATES (bắt buộc)
@@ -49,7 +70,13 @@ Step 5 FAIL (pre-flight trước doc) → Quay lại Step 0/2 (bổ sung input)
 
 ---
 
-## 🆕 Có gì mới trong v3.11?
+## Có gì mới trong v3.12?
+
+- Khảo sát website và ứng dụng có sẵn bằng REA theo màn hình, vai trò, trạng thái; ghi Evidence, độ phủ, giới hạn và câu hỏi mở vào hồ sơ tái dựng. Xem `BA-document-rule/core/product-reconstruction-guide.md` và mẫu `templates/product-reconstruction-dossier.md`.
+- Chạy `python BA-agent/scripts/reconstruction_audit.py <reconstruction-manifest.json>` để bắt nguồn thiếu, file Evidence rỗng hoặc không phải Evidence của REA, file đổi và trạng thái chưa có artifact cần thiết. Nó cũng cảnh báo khi hồ sơ chưa ghi căn cứ được phép khảo sát (có URL và tài khoản chưa phải là được phép).
+- Dùng diagram-design làm bản trình bày từ sơ đồ nguồn theo `so_do.md` mục 14.2; chạy `python BA-agent/scripts/diagram_design_inventory.py BA-agent` để kiểm kê. BPMN/Mermaid vẫn là nguồn chỉnh sửa.
+
+## Có gì mới trong v3.11?
 
 - **Wireframe và mockup thành ảnh thật** (`so_do.md` mục 13, `core/screen-inventory-guide.md`): vẽ bằng Figma, StitchMCP hoặc HTML offline; ảnh lưu `wireframes/SCR-xx-<tên>.png`, nhúng vào SRS kèm dòng nguồn. Hướng dẫn nói rõ bước nào agent tự làm, bước nào cần người export từ Figma.
 - **`wireframe_tool.py`:** `render` chụp file HTML wireframe thành PNG bằng Chrome/Edge đã cài, không cần Node và không gửi dữ liệu ra ngoài; `check` kiểm tra ảnh tồn tại, mã `SCR-xx` khớp Screen Inventory, có dòng nguồn, không có ảnh thừa.

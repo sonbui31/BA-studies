@@ -5,6 +5,32 @@
 
 ---
 
+## [3.12.0] — 2026-12-15
+
+### Added
+- Luồng khảo sát website/ứng dụng bằng REA và đặc tả tái dựng có truy vết: `core/product-reconstruction-guide.md`, `templates/product-reconstruction-dossier.md` và `scripts/reconstruction_audit.py`.
+- Quy trình dùng diagram-design để vẽ bản trình bày từ sơ đồ có sẵn, giữ BPMN/Mermaid làm nguồn; `scripts/diagram_design_inventory.py` kiểm kê sơ đồ nguồn trước khi vẽ lại.
+- Tích hợp hướng dẫn vào skill, workflow, BA Specialist, user-manual-generator và bộ kiểm tra manifest.
+- `scripts/integration_doctor.py` và `integrations/REA-DIAGRAM-DESIGN.md`: kiểm tra tiền đề và lệnh vận hành tại máy.
+- Hai skill cục bộ trong `BA-agent/.agents/skills/` cho cú pháp ngắn `$ba-rea` và `$ba-diagram` khi mở Codex từ `BA-agent/`; README và USER-GUIDE có ví dụ gọi.
+- Cổng quyền khảo sát (`core/product-reconstruction-guide.md` mục 1): bốn căn cứ (`own-system`, `client-system-written-consent`, `third-party-product`, `unknown`), khối `authorization` trong manifest và dossier, bước xác định căn cứ trong skill `ba-rea`. Có URL và tài khoản chưa phải là được phép. `reconstruction_audit.py` chỉ cảnh báo, không chặn; `--strict` coi cảnh báo là lỗi.
+- `integrations/REA-DIAGRAM-DESIGN.md` mục 6: phiên bản REA (7.0.0, `ac8e9ec224`) và diagram-design (`6496251`) đã đối chiếu, cách lấy lại. `tool/` vào `.gitignore` vì là hai repo git riêng. REA 7.0.0 đã được chạy thật (Node 24.22.1, Chrome) trên một trang đăng nhập cục bộ: validate, capture có đăng nhập, audit `--strict` đạt; REA từ chối Node 24.13.0 và thoát mã 1.
+- `rea_info_check.py` và `templates/rea-info-template.md`: file `rea-info.md` do người yêu cầu điền trước khi khảo sát bằng REA, gồm link web hoặc đường dẫn ứng dụng, căn cứ được phép và tài khoản nếu phải đăng nhập. Script kiểm tra file mà không in mật khẩu, trích khối `authorization` cho manifest (`--manifest-authorization`), liệt kê tên biến môi trường cho kịch bản (`--json`) và chạy lệnh REA với biến tài khoản chỉ tồn tại trong lệnh đó (`--run -- <lệnh>`). Báo lỗi khi file có mật khẩu ghi trực tiếp mà git không ignore. `rea-info.md` vào `.gitignore`; `CLAUDE.md` ghi quy ước này.
+- Skill `ba-rea` và `ba-diagram` dùng được trong Claude Code (`/ba-rea`, `/ba-diagram`): nguồn duy nhất ở `BA-agent/.agents/skills/`, bản sao ở `.claude/skills/` do `scripts/sync_agent_skills.py` tạo; một test và một bước CI báo khi hai bản lệch. Skill nhận `rea-info.md` làm đầu vào.
+- `reconstruction_audit.py` kiểm tra sâu Evidence của REA (evidence_format 2): tính lại `evidence_id` từ nội dung bằng đúng quy tắc của REA (JSON chuẩn hóa như `JSON.stringify`, khóa sắp theo UTF-16, mã `ev_` + SHA-256), nên file bị sửa hoặc không phải Evidence nguyên bản bị báo lỗi; `artifacts` khai trong manifest phải có thật (`state: captured`, hoặc họ sự kiện `console`/`network` đã chọn); capture chưa hoàn tất báo cảnh báo; mã của bản tóm tắt bị từ chối kèm gợi ý mã của bản ghi trong file; credential hoặc `user:mật khẩu@` trong manifest báo cảnh báo.
+- `tests/fixtures/rea_evidence/`: Evidence thật do REA 7.0.0 lưu (kèm kịch bản, trang thử và bản tóm tắt) để test audit.
+- Test mới: `test_reconstruction_integration.py` (37), `test_rea_info.py` (13), `test_agent_skills.py` (7). Bộ mã hóa JSON chuẩn hóa được đối chiếu với `serializeCanonicalValue` của chính REA; khi có `tool/`, số khối Mermaid của inventory được đối chiếu với importer diagram-design.
+
+### Changed
+- `reconstruction_audit.py` kiểm tra file nguồn thật: file rỗng, file REA không phải JSON Evidence hoặc không chứa `evidence_id` đã khai, ảnh sai định dạng đều báo lỗi (trước đây chỉ cần file tồn tại). File nằm ngoài thư mục manifest, hoặc Evidence lớn hơn 64 MB (chỉ tìm `evidence_id`, không đọc cấu trúc), báo cảnh báo.
+- `integration_doctor.py`: chấp nhận `npx rea-agents` khi không có lệnh `rea`; kiểm tra đủ `self_check.py` và `verify_geometry.py` của diagram-design; báo Playwright (tùy chọn, không đổi mã thoát); tự tìm `tool/` theo vị trí script nên chạy từ thư mục nào cũng được.
+
+### Fixed
+- `reconstruction_audit.py` và `diagram_design_inventory.py` văng `UnicodeEncodeError` khi in tiếng Việt ra console cp1252 (thiếu `reconfigure(encoding="utf-8")`).
+- `diagram_design_inventory.py`: ví dụ Mermaid nằm trong khối code khác không còn bị đếm là sơ đồ, nên `--diagram N` trỏ đúng khối khi đưa vào `mermaid_extract.py`; đọc đúng loại sơ đồ có front-matter `---`.
+
+---
+
 ## [3.11.0] — 2026-11-26
 
 Wireframe và mockup thành ảnh thật trong SRS; rà soát toàn dự án sau 3.10 và sửa các lỗi tìm được (script, rule template còn vẽ quy trình bằng Mermaid, nội dung bộ mẫu lệch nhau).

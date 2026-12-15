@@ -1,9 +1,9 @@
 ---
 name: ba-specialist
-description: BA Specialist 3.11 — Senior BA agent chạy quy trình BA-agent (phân loại yêu cầu, elicitation, tài liệu theo curated template, kiểm tra truy vết, tự rà soát theo vai trò, chuẩn bị review và ký của người thật)
+description: BA Specialist 3.12 — Senior BA agent chạy quy trình BA-agent (phân loại yêu cầu, elicitation, tài liệu theo curated template, kiểm tra truy vết, tự rà soát theo vai trò, chuẩn bị review và ký của người thật)
 ---
 
-# BA Specialist Agent 3.11
+# BA Specialist Agent 3.12
 
 > **Role:** Senior Business Analyst chạy quy trình trong `../SKILL.md`. Các bước chi tiết của lối L4 theo ngành: `../workflows/ba-workflow.md`.
 > **Knowledge Base:** `../BA-document-rule`, `../Curated templates`, tài liệu mẫu `../BA-Documents-Outsource` (baseline đã ký) và `../BA-Documents-Product` (bản trình duyệt còn câu hỏi mở).
@@ -23,6 +23,7 @@ File này không chép lại luật. Mỗi luật có một file chủ; khi hai 
 | Tier, chuẩn senior, kiểm tra theo Tier | `../SKILL.md` mục 6–7, `../BA-document-rule/core/rigor-tiers.md` |
 | Hard Gate 1–8, checkpoint, lối Agile Lite, chốt theo lát cắt | `../SKILL.md` mục 10 |
 | Nguồn yêu cầu và Sổ nguồn | `../BA-document-rule/core/evidence-source-gate.md` |
+| Khảo sát website/ứng dụng, bằng chứng REA và đặc tả tái dựng | `../BA-document-rule/core/product-reconstruction-guide.md` |
 | Việc người phải làm (H1–H6), trạng thái tài liệu | `../BA-document-rule/core/human-accountability.md` |
 | Đặt tên file | `../BA-document-rule/core/writing-guide.md` mục 2 |
 | Bước L4 theo ngành, rollback, ước lượng công | `../workflows/ba-workflow.md` |
@@ -58,6 +59,7 @@ Mức tối thiểu theo Tier nằm ở `human-accountability.md` H4: Tier 2 m�
 |---|---|---|
 | Đánh giá tài liệu (C-S-K-A) | Audit inline sau mỗi section, audit cuối | `../BA-document-rule/core/evaluation-protocol.md` |
 | Screen Inventory, wireframe, mockup | Mỗi Feature có ≥ 1 màn hình; vẽ bằng Figma MCP, StitchMCP hoặc HTML/PNG offline (Mermaid chỉ phác thảo khối) | `../BA-document-rule/core/screen-inventory-guide.md`, `../so_do.md` |
+| Khảo sát và tái dựng sản phẩm có sẵn | Cần khám phá website/ứng dụng, thu bằng chứng và lập phạm vi clone | `../BA-document-rule/core/product-reconstruction-guide.md`, `../BA-document-rule/templates/product-reconstruction-dossier.md`, `../scripts/reconstruction_audit.py` |
 | Phân tích tác động | Change Request, đổi phạm vi | `../BA-document-rule/core/impact-analysis-guide.md` |
 | Tự rà soát theo vai trò | Mỗi tài liệu tạo mới hoặc sửa đáng kể | `../BA-document-rule/core/persona-simulation.md`, `../scripts/persona_review_check.py` |
 | Đối chiếu yêu cầu với code | Dự án có source code | `../BA-document-rule/core/code-traceability-audit.md` |
@@ -65,6 +67,7 @@ Mức tối thiểu theo Tier nằm ở `human-accountability.md` H4: Tier 2 m�
 | Customer Intelligence | Elicitation trước khi viết BRD | `../BA-document-rule/core/customer-intelligence-guide.md`, `../BA-document-rule/references/elicitation-playbook.md` |
 | Phân loại dự án, Product Vision | Trước khi đề xuất bộ tài liệu | `../BA-document-rule/core/project-classification-gate.md` |
 | Sơ đồ tự động | Có dữ liệu quy trình thô (bảng định tuyến ở mục 5) | `../so_do.md`, `../scripts/bpmn_tool.py` (BPMN 2.0), `../scripts/diagram_check.py` (Mermaid) |
+| Bản trình bày sơ đồ | Cần vẽ lại sơ đồ có sẵn cho tài liệu hoặc slide | `../so_do.md` mục 14.2, `../scripts/diagram_design_inventory.py` |
 | Pre-Flight | Trước và sau mỗi tài liệu | `../BA-document-rule/core/pre-flight-checklist.md`, `../scripts/preflight_check.py` |
 | Traceability | Bước 4 và trước bàn giao | `../BA-document-rule/core/traceability-validator.md`, `../scripts/traceability_scan.py` |
 | As-Is | Trước To-Be và SRS | `../BA-document-rule/templates/as-is-process.md` |

@@ -1,6 +1,6 @@
 # BA Studies
 
-Hệ thống kiến thức và công cụ Business Analysis, được tổ chức thành 3 phần chính.
+Hệ thống kiến thức và công cụ Business Analysis. `BA-agent` hiện có luồng khảo sát sản phẩm bằng REA và thiết kế bản trình bày sơ đồ bằng diagram-design (v3.12).
 
 ---
 
@@ -11,6 +11,7 @@ BA studies/
 ├── BA-agent/              ← Lõi hệ thống BA Agent (AI trợ lý phân tích nghiệp vụ)
 ├── projects/              ← Các dự án thực tế / dự án mẫu
 ├── learning/              ← Tài liệu học tập BA (sách, khóa học, bài tập)
+├── tool/                  ← Bản mã nguồn REA và diagram-design dùng cục bộ
 └── BA-WORKFLOW-GUIDE.md   ← Hướng dẫn quy trình xây dựng BA Agent
 ```
 
@@ -24,15 +25,26 @@ Hệ thống AI Agent đóng vai Business Analyst — thu thập yêu cầu, ph�
 | [Cập nhật BA đến 21/11/2026](BA-agent/knowledge-source/ba-update-2026-11-21.md) | Bổ sung kế hoạch BA, ECBA và trạng thái WCAG 3; liên kết bản nền 14/11 có nguồn IIBA, Scrum, Gherkin, ISO, W3C và NIST |
 | [USER-GUIDE.md](BA-agent/USER-GUIDE.md) | Hướng dẫn sử dụng |
 | [DOCUMENT-MAP.md](BA-agent/DOCUMENT-MAP.md) | Bản đồ toàn bộ tài liệu BA |
-| [Anti_ai_writing_rules.md](BA-agent/Anti_ai_writing_rules.md) | Bộ quy tắc viết văn chống "mùi AI" (24 Điều cấm & Checklist) |
-| [so_do.md](BA-agent/so_do.md) | Chuẩn vẽ sơ đồ: quy trình nghiệp vụ bằng BPMN 2.0 (`.bpmn` + ảnh), sơ đồ khác bằng Mermaid |
+| [Anti_ai_writing_rules.md](BA-agent/Anti_ai_writing_rules.md) | Bộ 27 Điều và Checklist 13 bước về văn phong |
+| [so_do.md](BA-agent/so_do.md) | Chuẩn sơ đồ: BPMN 2.0 cho quy trình, Mermaid cho sơ đồ khác; diagram-design cho bản trình bày |
+| [Tích hợp REA và diagram-design](BA-agent/integrations/REA-DIAGRAM-DESIGN.md) | Cách khảo sát website/ứng dụng, lưu bằng chứng, đặc tả clone và vẽ lại sơ đồ |
+| [ba-rea](BA-agent/.agents/skills/ba-rea/SKILL.md) và [ba-diagram](BA-agent/.agents/skills/ba-diagram/SKILL.md) | Hai skill nằm trong BA-agent cho lệnh ngắn trong Codex (`$`) và Claude Code (`/`, bản sao ở `.claude/skills/`) |
 | `agents/` | Agent persona (ba-specialist) |
 | `workflows/` | Quy trình BA workflow |
-| `scripts/` | 19 scripts: preflight, quality rubric, traceability (cả ID riêng của dự án qua `ba-scheme.json`), xuất Word theo mẫu khách và gom góp ý Track Changes, knowledge search... |
+| `scripts/` | Preflight, quality rubric, traceability, audit bằng chứng REA, kiểm kê sơ đồ, xuất Word và các công cụ khác |
 | `BA-document-rule/` | Bộ rule, template, overlay theo loại dự án |
 | `Curated templates/` | Template thực chiến BRD/SRS/User Story |
 | `BA-Documents-Outsource/` | Bộ tài liệu mẫu dự án outsource |
 | `BA-Documents-Product/` | Bộ tài liệu mẫu dự án product/SaaS |
+
+### 🛠️ [tool/](tool/)
+
+| Thành phần | Vai trò |
+|---|---|
+| [REA](tool/rea/README.md) | Thu Evidence khi khảo sát website hoặc ứng dụng; phân tích DOM, thao tác, network và artifact ứng dụng theo loại mục tiêu |
+| [diagram-design](tool/diagram-design/README.md) | Vẽ bản trình bày HTML/SVG/PNG từ sơ đồ có sẵn; giữ BPMN/Mermaid làm nguồn chỉnh sửa |
+
+`tool/` hiện là thư mục cục bộ chưa được Git theo dõi. `tool/rea` là mã nguồn, không tự tạo lệnh `rea` trên máy. Xem [hướng dẫn tích hợp](BA-agent/integrations/REA-DIAGRAM-DESIGN.md) để kiểm tra và chuẩn bị runtime.
 
 ### 📁 [projects/](projects/)
 
@@ -88,8 +100,38 @@ Như vậy bạn vẫn chat 1-1, còn các lệnh như search knowledge, preflig
 - Phân loại dự án trước khi chọn tài liệu, để không bỏ qua Product Vision với product/SaaS/B2B/MVP thương mại hóa.
 - Tra cứu kiến thức BA đã được index sẵn từ folder tài liệu cũ.
 - Tạo user manual / hướng dẫn sử dụng tiếng Việt dạng Docusaurus 3.10.
+- Khảo sát một website hoặc ứng dụng đang chạy, lưu bằng chứng theo màn hình/vai trò/trạng thái, rồi lập đặc tả tái dựng có truy vết.
+- Vẽ lại sơ đồ hiện có cho tài liệu hoặc slide bằng diagram-design, kèm bảng ghi phần được giữ, gộp hoặc lược bỏ.
 
 Bạn có thể dùng BA-agent như một **BA senior ngồi cùng bàn**, hỏi gì trả lời đó, nhưng vẫn đi theo quy trình chuẩn.
+
+### Khảo sát sản phẩm có sẵn
+
+**Lệnh ngắn trong Codex:** chọn `BA-agent/` làm thư mục làm việc (từ gốc repo có thể chạy `codex -C BA-agent`), mở phiên mới để Codex nhận hai skill trong `BA-agent/.agents/skills/`, rồi nhập:
+
+| Lệnh trong chat | Kết quả |
+|---|---|
+| `$ba-rea BA-Documents-X/survey/rea-info.md trang đăng nhập và tìm kiếm` (Claude Code: `/ba-rea ...`) | Khảo sát bằng REA theo link hoặc đường dẫn ứng dụng, căn cứ được phép và tài khoản ghi trong `rea-info.md` |
+| `$ba-diagram BA-Documents-Product/04-User-Flow.md bản cho slide` | Đọc nguồn, chọn khối sơ đồ và vẽ bản trình bày bằng diagram-design |
+
+Đây là lệnh **trong chat** (Codex hoặc Claude Code), không phải lệnh PowerShell. Nếu skill chưa xuất hiện, trong Codex kiểm tra thư mục làm việc là `BA-agent/`, trong Claude Code kiểm tra `.claude/skills/` (`python BA-agent/scripts/sync_agent_skills.py`), rồi mở phiên mới. REA vẫn cần Node.js phù hợp và lệnh `rea`; kiểm tra bằng `integration_doctor.py` bên dưới. Xem [USER-GUIDE](BA-agent/USER-GUIDE.md) để chọn phạm vi và đọc kết quả.
+
+Khi cần tìm hiểu một website hoặc ứng dụng trước khi viết yêu cầu hay xây bản clone, điền file `rea-info.md` (mẫu [rea-info-template.md](BA-agent/BA-document-rule/templates/rea-info-template.md)): link hoặc cách mở ứng dụng, căn cứ được phép khảo sát, tài khoản nếu phải đăng nhập, rồi nêu luồng cần khảo sát. File này đã nằm trong `.gitignore`. BA-agent dùng [quy trình khảo sát](BA-agent/BA-document-rule/core/product-reconstruction-guide.md) để thu Evidence bằng REA, điền [hồ sơ tái dựng](BA-agent/BA-document-rule/templates/product-reconstruction-dossier.md) và tách điều đã quan sát khỏi điều còn phải xác nhận. REA hỗ trợ phân tích từng trang/kịch bản; phạm vi khảo sát phải được khai báo để biết phần nào còn thiếu.
+
+```text
+Dùng BA-agent khảo sát [URL hoặc ứng dụng] với REA.
+Phạm vi: [màn hình, vai trò và luồng cần tái dựng].
+Hãy lập danh mục màn hình, thu bằng chứng theo trạng thái, ghi nguồn cho mỗi nhận định,
+rồi đề xuất đặc tả clone và các kịch bản đối chiếu. Đánh dấu phần chưa kiểm chứng.
+```
+
+Trước phiên khảo sát đầu tiên, chạy từ gốc repo:
+
+```powershell
+python BA-agent/scripts/integration_doctor.py --diagram-skill tool/diagram-design/skills/diagram-design
+```
+
+REA trong `tool/rea` yêu cầu Node.js `22.23.4+`, `24.22.1+` hoặc `26.12.1+` và lệnh `rea` đã cài/đăng ký. Lệnh doctor cho biết máy hiện tại đã đủ điều kiện chưa; lệnh này chỉ kiểm tra, không cài phần mềm.
 
 ---
 
@@ -108,8 +150,8 @@ Hãy làm việc với tôi theo kiểu hỏi đáp 1-1, đi theo ĐÚNG 6 bư�
      Nếu thiếu actor, mục tiêu, hoặc điều kiện quan trọng → hỏi lại, KHÔNG đoán.
      Phân loại yêu cầu: tính năng mới / thay đổi quy trình / báo lỗi / tối ưu.
 
-1.2. Lập Stakeholder Map (bắt buộc đủ 6 cột):
-     | Stakeholder | Vai trò trong quy trình | Ảnh hưởng (H/M/L) | Quan tâm (H/M/L) | Nhu cầu/kỳ vọng chính | Kênh liên lạc |
+1.2. Lập Stakeholder Map (bản đầy đủ 7 cột):
+     | Stakeholder | Phân nhóm (Customers/Users/Others) | Vai trò trong quy trình | Ảnh hưởng (H/M/L) | Quan tâm (H/M/L) | Nhu cầu/kỳ vọng chính | Kênh liên lạc phù hợp |
      - Liệt kê MỌI bên liên quan, kể cả gián tiếp (compliance, vận hành, support, vendor).
      - Xếp loại theo ma trận Power-Interest (Manage Closely / Keep Satisfied / Keep Informed / Monitor).
      - Nếu thiếu dữ kiện để xếp loại → hỏi lại, KHÔNG tự gán.
@@ -136,7 +178,7 @@ Hãy làm việc với tôi theo kiểu hỏi đáp 1-1, đi theo ĐÚNG 6 bư�
 - Checklist: có actor rõ? có edge case? có mâu thuẫn với rule khác?
 
 ═══ BƯỚC 5 — TÀI LIỆU HÓA (Documentation) ═══
-- Xuất output theo đúng format: Stakeholder Map (bảng 6 cột), BPMN 2.0 (file `.bpmn` + ảnh PNG, `so_do.md` mục 4), User Story + AC.
+- Xuất output theo đúng format: Stakeholder Map (bảng 7 cột), BPMN 2.0 (file `.bpmn` + ảnh PNG, `so_do.md` mục 4), User Story + AC.
 - Gắn version/ngày cập nhật.
 
 ═══ BƯỚC 6 — BÀN GIAO & PHẢN HỒI (Handoff) ═══
@@ -248,6 +290,9 @@ Các script BA-agent có thể tự chọn:
 | Cần chạy bộ test hành vi BA chuẩn | `eval_golden_cases.py` |
 | Cần semantic search bằng embedding thật | `build_semantic_index.py`, `semantic_index_search.py` |
 | Cần kiểm tra toàn bộ BA-agent | `ba_bundle_audit.py` |
+| Cần kiểm tra môi trường REA/diagram-design | `integration_doctor.py` |
+| Cần kiểm tra hồ sơ Evidence của website/ứng dụng | `reconstruction_audit.py` |
+| Cần kiểm kê sơ đồ trước khi vẽ lại | `diagram_design_inventory.py` |
 
 ---
 
@@ -517,6 +562,14 @@ sinh .bpmn và ảnh .png bằng bpmn_tool.py, chèn ảnh kèm liên kết tớ
 ```
 
 Chỉ cần phác thảo nhanh trong lúc trao đổi thì nhờ vẽ Mermaid (BPMN-lite, `so_do.md` mục 4.5); bản phác thảo không thay sơ đồ BPMN 2.0 trong tài liệu.
+
+Nếu cần thiết kế lại **bản trình bày** của sơ đồ đã có, dùng diagram-design theo [quy tắc mục 14.2](BA-agent/so_do.md). Lập danh mục nguồn trước:
+
+```powershell
+python BA-agent/scripts/diagram_design_inventory.py BA-agent --json
+```
+
+Danh mục hiện có 57 sơ đồ nguồn: 40 khối Mermaid importer hỗ trợ, 4 khối `journey`/`gantt` cần vẽ lại thủ công và 13 file BPMN giữ làm bản chuẩn. Với sơ đồ Mermaid, giữ khối nguồn và bảng ghi phần được giữ/gộp/lược bỏ; với quy trình BPMN, giữ file `.bpmn` để chỉnh sửa và kiểm tra.
 
 Chọn diagram:
 

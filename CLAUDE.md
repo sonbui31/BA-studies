@@ -8,6 +8,8 @@ A Vietnamese Business Analysis knowledge base whose core is `BA-agent/`, a Claud
 
 - `BA-agent/`: the skill (entrypoint `SKILL.md`), rules, templates, scripts, tests, and two sample bundles.
 - `projects/`: real project deliverables produced with the skill. Several are gitignored.
+- `BA-agent/.agents/skills/` holds the `ba-rea` and `ba-diagram` skills (source of truth, Codex `$ba-rea`). `.claude/skills/` is the committed Claude Code copy (`/ba-rea`): after editing a source skill run `python BA-agent/scripts/sync_agent_skills.py` (a test fails when they differ).
+- `tool/` holds two external git repos, REA and diagram-design. It is gitignored; the versions checked against the docs and how to restore them are in `BA-agent/integrations/REA-DIAGRAM-DESIGN.md` section 6.
 - `learning/` and `.agent/` are gitignored. `.agent/skills/ba-agent/SKILL.md` and `.agent/agents/ba-specialist.md` are local copies of `BA-agent/SKILL.md` and `BA-agent/agents/ba-specialist.md`, with relative `../` paths rewritten to `BA-agent/`. After editing either source, re-sync these copies.
 
 ## Commands
@@ -29,6 +31,11 @@ python BA-agent/scripts/diagram_check.py <file-or-dir> --strict  # Mermaid diagr
 python BA-agent/scripts/bpmn_tool.py build <spec.json> --png <out.png>  # BPMN 2.0 process from a JSON spec
 python BA-agent/scripts/bpmn_tool.py check <dir> --strict         # validate every .bpmn
 npm install --prefix BA-agent/scripts                            # optional: bpmn-js, puppeteer-core, mermaid-cli for images
+python BA-agent/scripts/wireframe_tool.py check <bundle> --strict   # wireframe images vs SCR-xx codes (render: HTML -> PNG)
+python BA-agent/scripts/integration_doctor.py                    # REA (Node version, rea/npx) and diagram-design prerequisites
+python BA-agent/scripts/rea_info_check.py <rea-info.md>          # check an REA survey info file (never prints passwords)
+python BA-agent/scripts/reconstruction_audit.py <manifest.json>  # survey manifest vs real REA Evidence (--strict: warnings fail)
+python BA-agent/scripts/sync_agent_skills.py --check             # .claude/skills copies vs BA-agent/.agents/skills
 ```
 
 CI (`.github/workflows/ba-agent-ci.yml`) runs all of the above and also runs strict traceability on `tests/fixtures/canonical_bundle`, `tests/fixtures/canonical_full_bundle`, both sample bundles, and `--scheme project` on `tests/fixtures/real_world_patterns`. Any change to scripts, sample documents, or rules must keep these passing. `BA-agent/scripts/README.md` lists every script with its exit codes.
@@ -63,6 +70,8 @@ CI (`.github/workflows/ba-agent-ci.yml`) runs all of the above and also runs str
 **Business processes are BPMN 2.0 files.** Each process lives in a bundle's `diagrams/` folder as `<name>.json` (spec), `<name>.bpmn` (standard XML with DI layout, opens in bpmn.io / Camunda Modeler) and `<name>.png` (embedded in the Markdown next to a link to the `.bpmn`). `bpmn_tool.py build` regenerates `.bpmn` and the image; `tests/test_bpmn.py` fails when a `.bpmn` no longer matches its `.json`, so after editing a spec, rebuild (rendering needs Node, `bpmn_render.mjs`, and `BA_BPMN_NODE_MODULES` or `npm install --prefix BA-agent/scripts`). If a `.bpmn` is edited by hand in a modeler, delete its `.json`.
 
 **Diagrams have one owner: `BA-agent/so_do.md`.** Every delivered Mermaid diagram starts with the standard `%%{init ...}%%` line (`diagram_check.THEME_LINE`) and uses the shared `classDef` set. Delivered business processes are BPMN 2.0 files (previous paragraph); Mermaid BPMN-lite (roles by colour and bold name, not `subgraph` lanes, which Mermaid lays out badly) is only for quick sketches during elicitation (`so_do.md` §4.5). Mermaid diagrams are capped at 12 nodes (`so_do.md` §1.2, `diagram_check --max-nodes`), BPMN processes at about 15 activities (§4.4). `diagram_check.py --strict` must pass on samples, curated templates and `so_do.md` (CI and `tests/test_diagrams.py`). Rendering for real needs mermaid-cli (`mmdc`), which is optional: `md_to_docx.py` and `diagram_check.py --render` use it when present; on a machine without its bundled Chromium pass `--browser` to an installed Chrome/Edge.
+
+**Surveying an existing website or app with REA** (`BA-document-rule/core/product-reconstruction-guide.md`). Before any capture, ask the requester for a `rea-info.md` file (template `BA-document-rule/templates/rea-info-template.md`, saved next to the survey dossier). It holds the link or application path, the basis for being allowed to survey it (a URL and an account are not permission), and the accounts to log in with when the target needs a login. If the file does not exist, hand over the template and stop; never ask for a password in chat. The file is gitignored and may hold passwords, so do not open it: read it with `rea_info_check.py <file> --json` (passwords masked) and run every REA command as `rea_info_check.py <file> --run -- <command>`, which sets `REA_<ROLE>_USER` and `REA_<ROLE>_PASSWORD` for that command only; the scenario reads them through REA `secrets`. Credentials must never appear in a scenario, command line, dossier, manifest or reply. REA refuses to run on Node outside 22.23.4+, 24.22.1+ or 26.12.1+ (`integration_doctor.py` reports it). `reconstruction_audit.py` opens each REA source file, recomputes its `evidence_id` and checks the declared artifacts against what the capture holds; a missing or incomplete `authorization` block only warns. The `evidence_id` in the manifest is the one of the record inside the saved Evidence file, not the `summary.evidence_id` REA prints.
 
 **Document headers drive the checks.**
 - `preflight_check.py` and `persona_review_check.py` read `Tier:` near the top of a document.

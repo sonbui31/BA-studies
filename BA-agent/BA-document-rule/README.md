@@ -1,7 +1,7 @@
 # BA-DOCUMENT-RULE
 ## Bộ quy tắc & Template tài liệu Business Analysis
 
-> **Phiên bản:** 3.11 | **Ngày:** 26/11/2026
+> **Phiên bản:** 3.12 | **Ngày:** 15/12/2026
 > **Kiến trúc:** Layered OS (Core + Templates + Overlays)
 > **Áp dụng:** Mọi loại dự án
 
@@ -43,7 +43,7 @@ BA-document-rule/
 ├── README.md                          ← Bạn đang đọc file này
 ├── QUICK-START.md                     ← 5 phút bắt đầu dự án mới
 │
-├── core/                              ← CORE LAYER — Quy tắc bất biến (21 files)
+├── core/                              ← CORE LAYER — Quy tắc bất biến
 │   ├── 00-ba-process-framework.md     Quy trình BA 5 pha + BABOK mapping
 │   ├── principles.md                  BACCM, MoSCoW, Kano, INVEST, GWT, SWOT, 5W1H
 │   ├── writing-guide.md              Chuẩn viết, format, versioning, SMART req
@@ -56,6 +56,7 @@ BA-document-rule/
 │   ├── document-rulebook.md          Ma trận độc giả và quy chuẩn từng loại tài liệu
 │   ├── intake-triage.md              Phân loại yêu cầu thành lối L0–L4
 │   ├── evidence-source-gate.md       Sổ nguồn, gate bằng chứng, kế hoạch elicitation
+│   ├── product-reconstruction-guide.md Khảo sát REA và đặc tả tái dựng sản phẩm có sẵn
 │   ├── slice-baselining.md           Chốt theo lát cắt dọc
 │   ├── human-accountability.md       Việc người phải làm (H1–H6), Hard Gate 8
 │   ├── pilot-protocol.md             Chạy thử trên dự án thật
@@ -80,7 +81,7 @@ BA-document-rule/
 │   ├── manifest.json                   Thống kê build index
 │   └── chunks.jsonl                    (local-only, gitignore) chunk trích từ sách bên thứ ba, search bằng `scripts/knowledge_index_search.py`
 │
-├── templates/                         ← TEMPLATES — Mẫu tài liệu (28 files)
+├── templates/                         ← TEMPLATES — Mẫu tài liệu phụ
 │   ├── vision-scope.md               + Impact Mapping, Context Diagram
 │   ├── brd.md                        + SWOT, 5W1H, MoSCoW, Kano
 │   ├── stakeholder-map.md            + Power/Interest Grid, RACI
@@ -97,6 +98,7 @@ BA-document-rule/
 │   ├── risk-register.md              ⭐ Risk Register + Response Strategies + Heatmap (v3.2)
 │   ├── data-migration-plan.md        ⭐ Migration: Source→Target + Rollback (v3.0)
 │   ├── screen-inventory.md           ⭐ Screen list + Navigation Map + Responsive (v3.0)
+│   ├── product-reconstruction-dossier.md ⭐ Hồ sơ khảo sát, độ phủ và gap log
 │   ├── post-implementation-review.md ⭐ PIR: Benefits + Lessons + Tech Debt (v3.2)
 │   ├── ai-feature-spec.md            ⭐ AI Behavior + Confidence Matrix + Fallbacks (v3.1)
 │   ├── business-case.md              ⭐ Investment case, ROI, options, Go/No-Go

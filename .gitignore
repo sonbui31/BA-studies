@@ -12,3 +12,9 @@ __pycache__/
 # Optional Node tools for diagrams (npm install --prefix BA-agent/scripts)
 BA-agent/scripts/node_modules/
 BA-agent/scripts/package-lock.json
+
+# REA và diagram-design: repo ngoài, lấy lại theo BA-agent/integrations/REA-DIAGRAM-DESIGN.md mục 6
+/tool/
+
+# Thông tin khảo sát bằng REA: có thể chứa tài khoản và mật khẩu (template: rea-info-template.md, không bị ignore)
+rea-info.md
